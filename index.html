@@ -980,6 +980,59 @@ h1 .w,h1 .w:hover{transform:none!important;transition:none!important}
 .lx-legend{font-family:var(--body)!important;font-size:12.5px!important;font-weight:500!important;letter-spacing:0!important;line-height:1.55}
 .lx-legend span[style]{font-weight:500}
 .vz-road{padding-bottom:16px}
+
+/* ===== hero: rantai pertanyaan + peta alur ===== */
+.qhead{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.qchain{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;max-width:760px;counter-reset:q}
+.qchain li{position:relative;counter-increment:q;padding:0 0 12px 46px;font:500 clamp(16px,2vw,19px)/1.45 var(--body);color:#DCE7FA}
+.qchain li::before{content:counter(q,decimal-leading-zero);position:absolute;left:0;top:-1px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font:600 12px var(--mono);color:var(--accent);background:rgba(79,227,200,.1);border:1px solid rgba(79,227,200,.35)}
+.qchain li::after{content:"";position:absolute;left:15px;top:32px;bottom:2px;width:1.5px;background:linear-gradient(180deg,rgba(79,227,200,.45),rgba(169,139,255,.25))}
+.qchain li.q-end{padding-bottom:0}
+.qchain li.q-end::after{display:none}
+.qchain li.q-end::before{content:"?";color:#03121A;background:linear-gradient(135deg,#5CF2A5,#8FD8FF 55%,#A98BFF);border:0;font-size:15px}
+.qchain li.q-end span{display:inline-block;padding:10px 14px;border-radius:14px;background:linear-gradient(120deg,rgba(79,227,200,.14),rgba(169,139,255,.14));border:1px solid rgba(143,216,255,.28);color:#F2F8FF;font-weight:600;margin-top:-6px}
+.qchain li.q-end b{background:linear-gradient(90deg,#5CF2A5,#8FD8FF,#FF6FB5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.head{max-width:none!important}.head .lead,.head h1{max-width:800px}
+.mp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px;max-width:1080px;width:100%}
+.mp-act{border-radius:20px;padding:14px 12px 10px;background:linear-gradient(180deg,rgba(18,34,74,.55),rgba(7,15,36,.6));border:1px solid rgba(150,200,255,.12);position:relative;overflow:hidden;--c:var(--accent)}
+.mp-act::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,var(--c),transparent)}
+.mp-d{--c:#4FE3C8}.mp-a{--c:#FFC857}.mp-m{--c:#A98BFF}
+.mp-h{display:flex;align-items:baseline;gap:8px;padding:0 6px 8px}
+.mp-h span{white-space:nowrap;font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.mp-h b{font:600 15px var(--display);color:#F2F8FF}
+.mp-list{display:flex;flex-direction:column;gap:2px}
+.mp-i{position:relative;display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:8px 8px;border-radius:12px;text-decoration:none;color:var(--ink);transition:background .25s,transform .25s}
+.mp-i b{font:600 13px var(--mono);color:var(--c);width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(150,200,255,.14);transition:.25s}
+.mp-i span{display:flex;flex-direction:column;min-width:0}
+.mp-i em{white-space:nowrap;font:600 14.5px var(--body);font-style:normal;color:#EAF2FF;line-height:1.25}
+.mp-i small{font:400 12.5px var(--body);color:#8FA3C6;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-i:hover{background:rgba(255,255,255,.05);transform:translateX(2px)}
+.mp-i:hover b,.mp-i.on b{background:var(--c);color:#03121A;border-color:transparent;box-shadow:0 0 16px -4px var(--c)}
+.mp-i.seen b{color:#03121A;background:color-mix(in srgb,var(--c) 55%,transparent);border-color:transparent}
+.mp-live{font:600 10px var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#03121A;background:#FFC857;border-radius:999px;padding:3px 7px}
+.mp-engine{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:16px;text-decoration:none;color:var(--ink);background:rgba(10,22,52,.55);border:1px dashed rgba(150,200,255,.25);transition:border-color .25s,background .25s}
+.mp-engine svg{width:26px;height:26px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;flex:none;transition:transform .8s}
+.mp-engine:hover{border-color:var(--accent);background:rgba(79,227,200,.07)}
+.mp-engine:hover svg{transform:rotate(90deg)}
+.mp-engine span{display:flex;flex-direction:column;flex:1}
+.mp-engine em{font:600 14.5px var(--body);font-style:normal}
+.mp-engine small{font-size:12.5px;color:#8FA3C6}
+.mp-engine i{font-style:normal;color:var(--accent);font-weight:700}
+@media (max-width:900px){.mp{grid-template-columns:1fr 1fr}.mp-m{grid-column:1/-1}}
+@media (max-width:600px){.mp{grid-template-columns:1fr}.mp-i small{white-space:normal}.qchain li{padding-left:42px}}
+/* bar posisi saat scroll */
+.sbar{position:fixed;left:50%;top:10px;transform:translate(-50%,-140%);z-index:70;width:min(560px,calc(100% - 24px));border-radius:999px;background:rgba(6,14,34,.86);border:1px solid rgba(150,200,255,.18);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px -14px rgba(0,0,0,.7);transition:transform .45s cubic-bezier(.2,.8,.2,1);overflow:hidden;pointer-events:none}
+.sbar.show{transform:translate(-50%,0);pointer-events:auto}
+.sbar-in{display:flex;align-items:center;gap:10px;padding:8px 14px}
+.sbar-n{font:600 12px var(--mono);color:#03121A;background:var(--accent);border-radius:8px;padding:3px 7px}
+.sbar-t{font:600 13.5px var(--body);color:#EAF2FF;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar-dots{display:flex;gap:5px}
+.sbar-dots a{width:7px;height:7px;border-radius:50%;background:rgba(150,200,255,.25);transition:.25s}
+.sbar-dots a.seen{background:rgba(79,227,200,.55)}
+.sbar-dots a.on{background:var(--accent);box-shadow:0 0 8px var(--accent);transform:scale(1.3)}
+.sbar-p{position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,#5CF2A5,#8FD8FF,#A98BFF,#FF6FB5)}
+@media (max-width:600px){.sbar-dots{display:none}}
+@media (prefers-reduced-motion:reduce){.sbar,.mp-i,.mp-engine svg{transition:none}}
 </style>
 
 <div class="aur-bg" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i><b class="stars"></b><b class="stars s2"></b><b class="grid"></b></div>
@@ -988,9 +1041,17 @@ h1 .w,h1 .w:hover{transform:none!important;transition:none!important}
     <div class="tribar" aria-hidden="true"></div>
     <div class="kicker">Simulasi skenario · 2025–2050</div>
     <h1>What if <em>Indonesia</em>?</h1>
-    <p class="lead">Satu rantai pertanyaan. <b>Kenapa ekonomi tumbuh 5% dan tidak beranjak dari situ? Apa yang membocorkannya? Apa yang sudah dilakukan untuk menambalnya? Tuas mana yang paling menentukan?</b> Dan kalau tuas itu digerakkan ke arah berbeda, Indonesia sampai di mana pada 2050?</p>
-    <nav class="route" aria-label="Alur halaman"><a href="#latar">1 Premis</a><i>→</i><a href="#boros">2 Mobil boros</a><i>→</i><a href="#tangki">3 Tangki bocor</a><i>→</i><a href="#bayan">4 Kasus Bayan</a><i>→</i><a href="#punchline">5 Punchline</a><i>→</i><a href="#tagihan">6 Tagihan</a><i>→</i><a href="#dicoba">7 Yang dicoba</a><i>→</i><a href="#simulator">8 What if</a><i>→</i><a href="#penutup">9 Penutup &amp; kesimpulan</a><i>→</i><a href="#kejepit">10 Yang paling kejepit</a><i>→</i><a href="#mereka">11 Cermin</a><i>→</i><a href="#chaos">12 Pilihan</a><i>→</i><a href="#catatan">13 Catatan pribadi</a><i>·</i><a href="#ruang">Ruang mesin</a></nav>
+    <div class="qhead">Satu rantai pertanyaan</div>
+    <ol class="qchain">
+      <li><span>Kenapa ekonomi tumbuh 5% dan tidak beranjak dari situ?</span></li>
+      <li><span>Apa yang membocorkannya?</span></li>
+      <li><span>Apa yang sudah dilakukan untuk menambalnya?</span></li>
+      <li><span>Tuas mana yang paling menentukan?</span></li>
+      <li class="q-end"><span>Kalau tuas itu digerakkan ke arah berbeda, Indonesia sampai di mana pada <b>2050</b>?</span></li>
+    </ol>
+    <nav class="mp" aria-label="Alur halaman"><div class="mp-act mp-d"><div class="mp-h"><span>Babak I</span><b>Diagnosis</b></div><div class="mp-list"><a class="mp-i" href="#latar" data-sec="latar"><b>01</b><span><em>Premis</em><small>Lima persen yang bikin gelisah</small></span></a><a class="mp-i" href="#boros" data-sec="boros"><b>02</b><span><em>Mobil boros</em><small>Butuh Rp6,4 buat Rp1 hasil</small></span></a><a class="mp-i" href="#tangki" data-sec="tangki"><b>03</b><span><em>Tangki bocor</em><small>Pajak, proyek, izin</small></span></a><a class="mp-i" href="#bayan" data-sec="bayan"><b>04</b><span><em>Kasus Bayan</em><small>Satu kasus nyata</small></span></a><a class="mp-i" href="#punchline" data-sec="punchline"><b>05</b><span><em>Punchline</em><small>Bukan uang, tapi siapa yang dapat</small></span></a></div></div><div class="mp-act mp-a"><div class="mp-h"><span>Babak II</span><b>Akibat & simulasi</b></div><div class="mp-list"><a class="mp-i" href="#tagihan" data-sec="tagihan"><b>06</b><span><em>Tagihan</em><small>Akibatnya datang</small></span></a><a class="mp-i" href="#dicoba" data-sec="dicoba"><b>07</b><span><em>Yang dicoba</em><small>Tambalan sejauh ini</small></span></a><a class="mp-i" href="#simulator" data-sec="simulator"><b>08</b><span><em>What if</em><small>Lu yang pegang kerannya</small></span><i class="mp-live">interaktif</i></a></div></div><div class="mp-act mp-m"><div class="mp-h"><span>Babak III</span><b>Makna</b></div><div class="mp-list"><a class="mp-i" href="#penutup" data-sec="penutup"><b>09</b><span><em>Penutup</em><small>Lima persen bukan takdir</small></span></a><a class="mp-i" href="#kejepit" data-sec="kejepit"><b>10</b><span><em>Yang paling kejepit</em><small>Kelas menengah</small></span></a><a class="mp-i" href="#mereka" data-sec="mereka"><b>11</b><span><em>Cermin</em><small>Yang pernah lebih susah</small></span></a><a class="mp-i" href="#chaos" data-sec="chaos"><b>12</b><span><em>Pilihan</em><small>Haruskah chaos dulu?</small></span></a><a class="mp-i" href="#catatan" data-sec="catatan"><b>13</b><span><em>Catatan pribadi</em><small>Apa iya salah presiden?</small></span></a></div></div><a class="mp-engine" href="#ruang" data-sec="ruang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span><em>Ruang mesin</em><small>Rumus, data, dan sumber di balik semua angka</small></span><i>→</i></a></nav>
   </header>
+  <div class="sbar" aria-hidden="true"><div class="sbar-in"><b class="sbar-n">01</b><span class="sbar-t">Premis</span><div class="sbar-dots"></div></div><i class="sbar-p"></i></div>
 
   <!-- 1 MESIN -->
 
@@ -3289,4 +3350,23 @@ try{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.
   [k,lk].forEach(el=>el&&el.addEventListener('input',upd));
   document.addEventListener('click',()=>setTimeout(upd,30));addEventListener('scroll',upd,{passive:true});upd();
 })();
+</script>
+<script>
+(()=>{try{
+const items=[...document.querySelectorAll('.mp [data-sec]')];
+const secs=items.map(a=>document.getElementById(a.dataset.sec)).filter(Boolean);
+const bar=document.querySelector('.sbar'),n=bar.querySelector('.sbar-n'),t=bar.querySelector('.sbar-t'),dots=bar.querySelector('.sbar-dots'),pr=bar.querySelector('.sbar-p');
+const meta=items.map(a=>({id:a.dataset.sec,num:(a.querySelector('b')||{}).textContent||'⚙',name:a.querySelector('em').textContent,c:getComputedStyle(a.closest('.mp-act')||a).getPropertyValue('--c')||'#4FE3C8'}));
+meta.forEach(m=>{const d=document.createElement('a');d.href='#'+m.id;d.title=m.name;dots.appendChild(d)});
+const dl=[...dots.children],head=document.querySelector('.head');
+let cur=-1;
+function upd(){const y=innerHeight*.35;let k=-1;let best=-1e9;secs.forEach((s,i)=>{const tp=s.getBoundingClientRect().top;if(tp<y&&tp>best){best=tp;k=i}});
+ bar.classList.toggle('show',head.getBoundingClientRect().bottom<0&&k>=0);
+ const h=document.documentElement;pr.style.width=(h.scrollTop/(h.scrollHeight-innerHeight)*100)+'%';
+ if(k===cur)return;cur=k;
+ items.forEach((a,i)=>{a.classList.toggle('on',i===k);a.classList.toggle('seen',i<k)});
+ dl.forEach((d,i)=>{d.classList.toggle('on',i===k);d.classList.toggle('seen',i<k)});
+ if(k>=0){n.textContent=meta[k].num;t.textContent=meta[k].name;n.style.background=meta[k].c.trim()||''}}
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+}catch(e){}})();
 </script>
